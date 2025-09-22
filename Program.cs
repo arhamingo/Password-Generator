@@ -1,4 +1,6 @@
 ﻿using System;
+using System.IO;
+
 class Program
 {
     static void Main()
@@ -9,20 +11,39 @@ class Program
 
         Random random = new Random();
         string smallChars = "abcdefghijklmnopqrstuvwxyz";
-        string capitalChars = "ABCEFGHIJKLMNOPQRSTUVWXYZ";
+        string capitalChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         string numberChars = "1234567890";
         string symbolChars = "!@#$%^&*()_-+?<>:;'\"{}[]\\|/,.";
         string allChars = smallChars + symbolChars + capitalChars + numberChars;
 
-        const int passwordLength = 14;
+        char[] password = new char[passwordLength];
 
-        string password = "";
-        for (int i = 0; i <passwordLength; i++)
+        password[0] = smallChars[random.Next(smallChars.Length)];
+        password[1] = capitalChars[random.Next(capitalChars.Length)];
+        password[2] = numberChars[random.Next(numberChars.Length)];
+        password[3] = symbolChars[random.Next(symbolChars.Length)];
+
+
+        const int passwordLength = 14;
+        for (int i = 4; i < passwordLength; i++)
         {
-            password += allChars[random.Next(allChars.Length)];
+            password[i] = allChars[random.Next(allChars.Length)];
+        }
+
+        for (int i = password.Length - 1; i > 0; i--)
+        {
+            int j = random.Next(i + 1);
+                char temp = password[i];
+                password[i] = password[j];
+                password[j] = temp;
         }    
 
-        Console.WriteLine(password);
+
+        string finalPassword = new string(password);
+
+
+        Console.WriteLine(finalPassword);
+        File.AppendAllText(@"C:\Users\hammer\Development\Passwords\bin\Debug\net9.0\password.txt", finalPassword + Environment.NewLine);
         Console.ReadLine();
 
     }
