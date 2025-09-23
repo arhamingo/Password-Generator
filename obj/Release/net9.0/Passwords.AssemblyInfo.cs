@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Passwords")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+338ed4d84d07f0b35e8cd17b376c19dcc6ad34d7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+53d37335f4f0d46a4a066e65759f68723606d416")]
 [assembly: System.Reflection.AssemblyProductAttribute("Passwords")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Passwords")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

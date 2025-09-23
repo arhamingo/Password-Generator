@@ -1,12 +1,7 @@
 {
   "ExpandedNodes": [
-    "",
-    "\\obj",
-    "\\obj\\Debug",
-    "\\obj\\Debug\\net9.0",
-    "\\obj\\Debug\\net9.0\\ref",
-    "\\obj\\Debug\\net9.0\\refint"
+    ""
   ],
-  "SelectedNode": "\\Program.cs",
+  "SelectedNode": "\\Passwords.sln",
   "PreviewInSolutionExplorer": false
 }
