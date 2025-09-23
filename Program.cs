@@ -1,10 +1,29 @@
 ﻿using System;
 using System.IO;
+using System.Text.Json;
+
+public class Credentials
+{
+    public string SiteURL { get; set; }
+    public string Username{ get; set; }
+    public string Password{ get; set; }
+    public string Note{ get; set; }
+}
 
 class Program
 {
     static void Main(string[] args)
     {
+        Console.WriteLine("Passwords");
+
+        Console.WriteLine("Enter a username or an email (optional):");
+        var username = Console.ReadLine();
+
+        Console.WriteLine("Enter a website (optional):");
+        var URL = Console.ReadLine();
+
+        Console.WriteLine("Enter a note (optional):");
+        var note = Console.ReadLine();
         Random random = new Random();
 
         const int passwordLength = 14;
@@ -39,16 +58,29 @@ class Program
 
         Console.WriteLine("Generated Password: " + finalPassword);
 
+        var credentials = new Credentials
+        {
+            SiteURL = URL,
+            Username = username,
+            Password = finalPassword,
+            Note = note
+        };
+
         try
         {
-            string path = @"C:\Users\hammer\Development\Passwords\passwords.txt";
-            File.AppendAllText(path, finalPassword + Environment.NewLine);
-            Console.WriteLine("Password saved to file: " + path);
+            string path = "passwords.json";
+            var options = new JsonSerializerOptions { WriteIndented = true };
+            string jsonString = JsonSerializer.Serialize(credentials, options);
+            File.AppendAllText(path, jsonString + Environment.NewLine);
+            Console.WriteLine("Credentials JSON saved to file: " + path);
         }
         catch (Exception ex)
         {
             Console.WriteLine("Error writing to file: " + ex.Message);
         }
+
+
+
 
         Console.ReadLine();
     }
