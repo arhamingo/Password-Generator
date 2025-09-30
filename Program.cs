@@ -7,6 +7,7 @@ public class Credentials
 {
     public string SiteURL { get; set; }
     public string Username { get; set; }
+    public string Email { get; set; }
     public string Password { get; set; }
     public string Note { get; set; }
 }
@@ -20,8 +21,11 @@ class Program
         Console.WriteLine("Enter a website (optional):");
         var URL = Console.ReadLine();
 
-        Console.WriteLine("Enter a username or an email (optional):");
+        Console.WriteLine("Enter a username(optional):");
         var username = Console.ReadLine();
+
+        Console.WriteLine("Enter an email (optional):");
+        var email = Console.ReadLine();
 
         Console.WriteLine("Enter a note (optional):");
         var note = Console.ReadLine();
@@ -91,6 +95,7 @@ class Program
         {
             SiteURL = URL,
             Username = username,
+            Email = email,
             Password = finalPassword,
             Note = note
         };
